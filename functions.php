@@ -206,7 +206,7 @@ add_action( 'after_setup_theme', 'disable_widgets_block_editor' );
 // Register Menus
 function register_my_menus() {
     register_nav_menus(array(
-        'primary-menu' => 'موقعیت سایدبار',
+        'primary-menu'   => 'منوی اصلی سایدبار',
     ));
 }
 add_action('init', 'register_my_menus');

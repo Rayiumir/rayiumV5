@@ -20,7 +20,7 @@
                 'walker'         => new Navbar_Walker(),
                 'container'      => 'div',
                 'container_class'=> 'menu-container mb-4',
-                'depth'          => 2,
+                'depth'          => 0,
                 'fallback_cb'    => false
             ));
         ?>

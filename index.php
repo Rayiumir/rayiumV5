@@ -3,7 +3,7 @@
         <?php echo get_template_part('parts/sidebar'); ?>
         <div id="page-content-wrapper">
             <?php echo get_template_part('parts/navbar'); ?>
-             <main class="container mt-5">
+             <main class="container p-4">
                 <?php echo get_template_part('parts/courses'); ?>
                 <?php echo get_template_part('parts/blog'); ?>       
 <?php get_footer();?>

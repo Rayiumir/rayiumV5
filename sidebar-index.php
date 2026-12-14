@@ -1,4 +1,4 @@
-<aside class="col-md-4">
+<aside class="col-lg-4">
     <div class="card rounded-3 mb-3">
         <div class="card-body">
             <h2 class="fs-3 font-bold"><i class="fa-duotone fa-circle-dot"></i> آخرین نوشته ها

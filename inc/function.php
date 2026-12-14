@@ -194,7 +194,7 @@ function rayium_user_dashboard_shortcode($atts) {
                 <?php wp_nonce_field('rayium_profile_editor_nonce', '_wpnonce_rayium_profile_editor'); ?>
 
                 <div class="avatar mt-5">
-                    <img src="<?php echo esc_url($avatar_url); ?>" alt="تصویر پروفایل" class="img-100 mb-3" style="border-radius: 50%; object-fit: cover;">
+                    <img src="<?php echo esc_url($avatar_url); ?>" alt="تصویر پروفایل" class="img-100 mb-3" style="border-radius: 50%; object-fit: cover; width:100px">
                     <div class="form-group">
                         <label for="avatar" class="btn btn-outline-primary btn-sm rounded-5">تغییر تصویر پروفایل</label>
                         <input type="file" class="d-none" id="avatar" name="avatar" accept="image/*">

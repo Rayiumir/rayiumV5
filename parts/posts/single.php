@@ -3,7 +3,7 @@
     <h1 class="fs-2 font-bold mb-3">وبلاگ</h1>
     <div class="row">
         
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <article class="card rounded-3 mb-2">
                 <div class="card-body">
                     <figure>
@@ -13,7 +13,7 @@
                                 'loading' => 'lazy', 
                                 'alt' => esc_attr(get_the_title()),
                                 'decoding' => 'async',
-                                'sizes' => '(max-width: 768px) 100vw, 50vw'
+                                'sizes' => '(max-width: 991px) 100vw, 66vw'
                             ]) 
                         ?>
                     </figure>
@@ -68,21 +68,24 @@
                         } 
                     ?>
                     <div class="mt-3">
-                        <i class="fa-duotone fa-solid fa-list-tree"></i> <?php the_category(',') ?>
-                        <i class="fa-duotone fa-solid fa-calendar"></i> <?php the_time('M/d/Y') ?>
-                        <i class="fa-duotone fa-eye"></i> 
-                        <?php
-                            if(function_exists('get_post_view_count')){
-                                echo get_post_view_count(get_the_ID());
-                            }
-                        ?>
-                        <i class="fa-duotone fa-comment"></i> <?php echo comments_number(); ?>
-                        <div class="float-left">
-                            <span class="ms-3">
-                                <a target="_blank" href="tg://msg_url?url=<?php the_permalink(); ?>&text=<?php the_title(); ?>" title="تلگرام" class="text-decoration-none ms-2"><i class="fa-brands fa-telegram "></i></a>
-                                <a target="_blank" href="https://x.com/intent/tweet?text=<?php the_title(); ?>&url=<?php the_permalink(); ?>" title="ایکس (توییتر سابق)" class="text-decoration-none ms-2"><i class="fa-brands fa-square-x-twitter"></i></a>
-                                <a target="_blank" href="whatsapp://send?text=<?php the_permalink(); ?>" title="واتس آپ" class="text-decoration-none ms-2"><i class="fa-brands fa-whatsapp "></i></a>
-                                <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php the_permalink(); ?>" title="لینکدین" class="text-decoration-none ms-2"><i class="fa-brands fa-linkedin "></i></a>
+						<div class="row">
+							<div class="col-md-7">
+								<i class="fa-duotone fa-solid fa-list-tree"></i> <?php the_category(',') ?>
+								<i class="fa-duotone fa-solid fa-calendar"></i> <?php the_time('M/d/Y') ?>
+								<i class="fa-duotone fa-eye"></i> 
+								<?php
+									if(function_exists('get_post_view_count')){
+										echo get_post_view_count(get_the_ID());
+									}
+								?>
+								<i class="fa-duotone fa-comment"></i> <?php echo comments_number(); ?>
+							</div>
+							<div class="col-md-3 text-center">
+								<span class="ms-3">
+                                <a target="_blank" href="tg://msg_url?url=<?php the_permalink(); ?>&text=<?php the_title(); ?>" title="تلگرام" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-telegram "></i></a>
+                                <a target="_blank" href="https://x.com/intent/tweet?text=<?php the_title(); ?>&url=<?php the_permalink(); ?>" title="ایکس (توییتر سابق)" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-square-x-twitter"></i></a>
+                                <a target="_blank" href="whatsapp://send?text=<?php the_permalink(); ?>" title="واتس آپ" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-whatsapp "></i></a>
+                                <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php the_permalink(); ?>" title="لینکدین" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-linkedin "></i></a>
 
                                 <?php $short_link = wp_get_shortlink(); ?>
                                 <button type="button"
@@ -94,8 +97,13 @@
                                 </button>
 
                             </span>
-                            <?php echo getPostLikeLink( get_the_ID() ); ?>
-                        </div>
+							</div>
+							<div class="col-md-2 text-center">
+								<span class="likeSingle">
+								<?php echo getPostLikeLink( get_the_ID() ); ?>
+							</span>
+							</div>
+						</div>
                     </div>
                 </div>
             </article>
@@ -165,7 +173,7 @@
                 </div>
             </section>
         </div>
-        <aside class="col-md-4">
+        <aside class="col-lg-4">
             <?php if ( ot_get_option('c10') != "off" ) {  ?>
             <div class="card rounded-4 border-0 mb-3">
                 <div class="card-body">

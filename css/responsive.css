@@ -1,0 +1,609 @@
+/* ==========================================================================
+   Rayium - Responsive layer
+   Loaded after tani.css, grid.css, style.css and darkmode.css.
+
+   Breakpoints (same as css/grid.css):
+     xs  < 576   phones
+     sm  >= 576  large phones / landscape
+     md  >= 768  tablets
+     lg  >= 992  small laptops  (sidebar becomes docked here)
+     xl  >= 1200 desktops
+     xxl >= 1400 large desktops
+
+   Sections
+     1. Foundation (media, content overflow, long words)
+     2. Page shell: docked sidebar (desktop) / off-canvas drawer (< lg)
+     3. Top bar
+     4. Spacing & cards
+     5. Menu
+     6. Course page (meta bar, playlist)
+     7. Comments & forms
+     8. Pagination, profile tabs
+     9. Touch devices
+    10. Large screens
+    11. Reduced motion
+   ========================================================================== */
+
+
+/* ==========================================================================
+   1. FOUNDATION
+   ========================================================================== */
+body {
+    overflow-wrap: break-word;
+    /* Notched phones in landscape (needs viewport-fit=cover in <meta viewport>) */
+    padding-inline: env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px);
+}
+
+img,
+video,
+iframe,
+embed,
+object,
+canvas,
+svg {
+    max-width: 100%;
+}
+
+iframe {
+    border: 0;
+}
+
+/* Embedded videos inside post / course content keep a 16:9 box at any width */
+.card-body iframe[src*="youtube"],
+.card-body iframe[src*="youtu.be"],
+.card-body iframe[src*="vimeo"],
+.card-body iframe[src*="aparat"] {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+}
+
+/* Wide editor content must scroll inside itself, never push the page wider */
+pre {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+code,
+kbd,
+samp {
+    overflow-wrap: anywhere;
+}
+
+.card-body table:not(.table) {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.wp-caption,
+.wp-block-image,
+.wp-block-embed,
+figure {
+    max-width: 100%;
+}
+
+.alignwide,
+.alignfull {
+    max-width: 100%;
+    margin-inline: 0;
+}
+
+@media (max-width: 575.98px) {
+    .alignleft,
+    .alignright {
+        float: none;
+        display: block;
+        margin-inline: auto;
+    }
+}
+
+
+/* ==========================================================================
+   2. PAGE SHELL: sidebar + content
+   Desktop (>= lg): sidebar is docked, the menu button collapses it.
+   Below lg:        sidebar is an off-canvas drawer with a backdrop; the menu
+                    button opens it. `#wrapper.toggled` means "collapsed" on
+                    desktop and "open" below lg (js/responsive.js keeps this
+                    consistent when the window is resized).
+   ========================================================================== */
+#wrapper {
+    min-height: 100vh;
+    min-height: 100dvh;
+}
+
+/* min-width:0 lets wide children (tables, code) shrink instead of
+   stretching the whole page. */
+#page-content-wrapper {
+    flex: 1 1 0;
+    min-width: 0;
+    width: 100%;
+}
+
+#sidebar-wrapper {
+    flex: 0 0 15rem;
+    width: 15rem;
+    min-height: 100vh;
+    min-height: 100dvh;
+    transition: margin 0.25s ease-out, visibility 0s 0s;
+}
+
+@media (min-width: 992px) {
+    #wrapper.toggled #sidebar-wrapper {
+        margin-inline-start: -15rem;
+        visibility: hidden; /* keeps the hidden links out of the tab order */
+        transition: margin 0.25s ease-out, visibility 0s 0.25s;
+    }
+}
+
+/* Menu button: a real, comfortably tappable target */
+a#menu-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 auto;
+    min-width: 44px;
+    min-height: 44px;
+    margin-inline-end: 0.5rem;
+    border-radius: var(--radius-md, 8px);
+    -webkit-tap-highlight-color: transparent;
+}
+
+a#menu-toggle:focus-visible {
+    outline: 2px solid var(--primary, #f59e0b);
+    outline-offset: 2px;
+}
+
+/* Elements injected by js/responsive.js (hidden on desktop) */
+.sidebar-backdrop,
+.sidebar-close {
+    display: none;
+}
+
+@media (max-width: 991.98px) {
+    #sidebar-wrapper {
+        position: fixed;
+        inset-block: 0;
+        inset-inline-start: 0;
+        z-index: 1045;
+        flex: none;
+        width: min(20rem, 86vw);
+        min-height: 0;
+        margin: 0;
+        padding-block: env(safe-area-inset-top, 0px) env(safe-area-inset-bottom, 0px);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        transform: translateX(100%); /* RTL: parked off the right edge */
+        visibility: hidden;
+        transition: transform 0.28s ease-out, visibility 0s 0.28s;
+    }
+
+    html[dir="ltr"] #sidebar-wrapper {
+        transform: translateX(-100%);
+    }
+
+    /* Logged-in users: keep the drawer below the WordPress admin bar */
+    body.admin-bar #sidebar-wrapper {
+        inset-block-start: 32px;
+    }
+
+    #wrapper.toggled #sidebar-wrapper {
+        transform: none;
+        visibility: visible;
+        box-shadow: var(--shadow-xl, 0 20px 25px -5px rgba(0, 0, 0, 0.25));
+        transition: transform 0.28s ease-out, visibility 0s 0s;
+    }
+
+    .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 1040;
+        background: rgba(0, 0, 0, 0.5);
+        opacity: 0;
+        visibility: hidden;
+        transition: opacity 0.28s ease, visibility 0s 0.28s;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    #wrapper.toggled > .sidebar-backdrop {
+        opacity: 1;
+        visibility: visible;
+        transition: opacity 0.28s ease, visibility 0s 0s;
+    }
+
+    .sidebar-close {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        inset-block-start: calc(0.5rem + env(safe-area-inset-top, 0px));
+        inset-inline-end: 0.5rem;
+        width: 44px;
+        height: 44px;
+        padding: 0;
+        font-size: 1.75rem;
+        line-height: 1;
+        color: inherit;
+        background: transparent;
+        border: 0;
+        border-radius: 50%;
+        cursor: pointer;
+    }
+
+    .sidebar-close:hover,
+    .sidebar-close:focus-visible {
+        background: rgba(0, 0, 0, 0.08);
+    }
+
+    /* No page scroll behind the open drawer */
+    body.sidebar-open {
+        overflow: hidden;
+    }
+}
+
+@media (max-width: 782px) {
+    body.admin-bar #sidebar-wrapper {
+        inset-block-start: 46px;
+    }
+}
+
+body.dark .sidebar-close:hover,
+body.dark .sidebar-close:focus-visible {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+
+/* ==========================================================================
+   3. TOP BAR
+   ========================================================================== */
+.navbar {
+    flex-wrap: nowrap;
+    gap: 0.5rem;
+}
+
+.navbar > .d-flex {
+    flex: 1 1 auto;
+    min-width: 0;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.5rem;
+}
+
+.navbar > .d-flex > form {
+    flex: 1 1 12rem;
+    min-width: 0;
+    max-width: 26rem;
+    margin-left: 15px;
+}
+
+.navbar .form-control {
+    min-width: 0;
+    margin-inline-end: 0 !important; /* spacing comes from the flex gap */
+}
+
+.navbar .btn {
+    flex: 0 0 auto;
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .navbar {
+        padding: 0.5rem !important;
+    }
+
+    /* Dark / light switch: icon only on phones */
+    .navbar .btn .btn-label {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+    }
+
+    .navbar .btn {
+        min-width: 44px;
+        min-height: 44px;
+        padding-inline: 0.75rem;
+    }
+}
+
+
+/* ==========================================================================
+   4. SPACING & CARDS
+   ========================================================================== */
+@media (max-width: 575.98px) {
+    main.container {
+        padding: 1rem 0.75rem !important; /* beats .p-4 */
+    }
+
+    .card-body {
+        padding: 1rem;
+    }
+
+    .card-body ol {
+        margin: 1.25rem 1rem;
+    }
+}
+
+/* Touch screens have no hover: do not leave cards "lifted" after a tap */
+@media (hover: none) {
+    .card:hover,
+    .btn:hover {
+        transform: none;
+    }
+
+    .card:hover {
+        box-shadow: var(--shadow-sm);
+    }
+}
+
+
+/* ==========================================================================
+   5. MENU (sidebar)
+   ========================================================================== */
+/* The old 300px cap clipped menus with many sub-items */
+.sub-menu.open {
+    max-height: min(70vh, 600px);
+    overflow-y: auto;
+}
+
+#sidebar-wrapper .menu-header .title {
+    overflow-wrap: anywhere;
+}
+
+
+/* ==========================================================================
+   6. COURSE & POST PAGES
+   ========================================================================== */
+/* Share / meta bar under the content */
+.share-link {
+    display: inline-block;
+    -webkit-tap-highlight-color: transparent;
+}
+
+@media (max-width: 767.98px) {
+    .bio .float-left {
+        float: none !important;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+        margin-top: 0.75rem;
+    }
+
+    .bio .float-left .ms-3 {
+        margin-inline-start: 0 !important;
+    }
+
+    /* stacked meta / share / like row on a post */
+    .col-md-7 + .col-md-3,
+    .col-md-3 + .col-md-2 {
+        margin-top: 0.75rem;
+    }
+}
+
+/* Lesson list: title on its own line, badges below it, download button
+   beside the card instead of a full-width bar under every lesson. */
+@media (max-width: 767.98px) {
+    .rayium-playlist-items > .row {
+        flex-wrap: nowrap;
+        align-items: flex-start;
+    }
+
+    .rayium-playlist-items > .row > .col-md-10 {
+        flex: 1 1 0;
+        min-width: 0;
+        width: auto;
+    }
+
+    .rayium-playlist-items > .row > .col-md-2 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .rayium-item .row {
+        align-items: center;
+    }
+
+    .rayium-item .row > .col-md-8 {
+        flex: 1 1 100%;
+        width: 100%;
+    }
+
+    .rayium-item .row > .col-md-2 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    .rayium-item .row > .col-md-2:empty {
+        display: none;
+    }
+}
+
+/* Video player never overflows and keeps its ratio */
+.rayium-player video {
+    width: 100%;
+    height: auto;
+    background: #000;
+}
+
+
+/* ==========================================================================
+   7. COMMENTS & FORMS
+   ========================================================================== */
+.comment-body,
+.comment-body p {
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .comment-body {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 1em 1em 1.25em;
+    }
+
+    /* the original `grid-column: 1 / 3` would create a phantom 2nd column */
+    .comment-body p,
+    .comment-body pre,
+    .comment .reply {
+        grid-column: 1 / -1;
+    }
+
+    .comment-meta {
+        justify-self: start;
+    }
+
+    .comment:has(.children) > .comment-body {
+        padding: 1em 1em 3.5em;
+    }
+
+    .children {
+        margin: -2.5em 0 0 0;
+    }
+
+    .comment .children .comment-body {
+        margin-right: 0.5rem;
+    }
+
+    /* from the 3rd reply level on, stop indenting so text keeps a readable width */
+    .children .children .children .comment-body,
+    .children .children .children .children .comment-body {
+        margin-right: 0;
+    }
+
+    #respond {
+        padding: 1rem;
+    }
+
+    /* name / e-mail fields stack instead of two 140px inputs */
+    #commentform .row > .col {
+        flex: 0 0 100%;
+        max-width: 100%;
+    }
+
+    #commentform .row > .col + .col {
+        margin-top: 0.75rem;
+    }
+
+    #commentform .btn {
+        width: 100%;
+    }
+}
+
+/* 16px minimum stops iOS Safari from zooming into focused fields */
+@media (max-width: 767.98px) {
+    input:not([type="checkbox"]):not([type="radio"]):not([type="range"]),
+    select,
+    textarea {
+        font-size: max(16px, 1rem);
+    }
+}
+
+
+/* ==========================================================================
+   8. PAGINATION & PROFILE TABS
+   ========================================================================== */
+ul.pagination {
+    flex-wrap: wrap;
+    gap: 0.5rem 0;
+}
+
+.pagination .page-link {
+    min-width: 2.5rem;
+    text-align: center;
+}
+
+@media (max-width: 575.98px) {
+    .pagination,
+    ul.pagination {
+        justify-content: center;
+    }
+
+    .pagination .page-link {
+        padding: 0.5rem 0.65rem;
+    }
+}
+
+/* Tabs scroll sideways instead of wrapping or overflowing */
+.rayium-dashboard-wrapper .nav-tabs {
+    display: flex;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.rayium-dashboard-wrapper .nav-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.rayium-dashboard-wrapper .nav-tabs .nav-item {
+    flex: 0 0 auto;
+}
+
+.rayium-dashboard-wrapper .nav-tabs .nav-link {
+    white-space: nowrap;
+}
+
+@media (max-width: 575.98px) {
+    .rayium-dashboard-wrapper .nav-tabs .nav-link {
+        padding: 10px 14px !important;
+    }
+}
+
+
+/* ==========================================================================
+   9. TOUCH DEVICES
+   ========================================================================== */
+@media (pointer: coarse) {
+    .btn,
+    .form-control,
+    .page-link,
+    .menu-header,
+    .nav-tabs .nav-link {
+        min-height: 44px;
+    }
+
+    .page-link,
+    .pagination .page-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 44px;
+    }
+
+    .sub-menu a {
+        padding: 0.65rem 1.25rem;
+    }
+
+    .share-link {
+        padding: 0.65rem 0.5rem;
+    }
+
+    .share-link i {
+        font-size: 1.15em;
+    }
+}
+
+
+/* ==========================================================================
+   10. LARGE SCREENS
+   (container steps up to 1500px at >= 1700px: see css/grid.css)
+   ========================================================================== */
+
+
+/* ==========================================================================
+   11. REDUCED MOTION
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    #sidebar-wrapper,
+    .sidebar-backdrop {
+        transition: none !important;
+    }
+}

@@ -1,4 +1,4 @@
-تست<?php get_header(); ?>
+<?php get_header(); ?>
     <div class="d-flex" id="wrapper">
         <?php echo get_template_part('parts/sidebar'); ?>
         <div id="page-content-wrapper">

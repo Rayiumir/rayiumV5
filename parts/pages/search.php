@@ -2,7 +2,7 @@
 <section class="mt-5">
     <h1 class="fs-2 font-bold mb-3">وبلاگ</h1>
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="alert alert-success mt-3 mb-3 p-3 rounded-4 border-0" role="alert">
                 <i class="fa-duotone fa-search"></i> <?php printf( __( 'نتایج جستجو برای : %s' ), get_search_query() ); ?>
             </div>
@@ -21,7 +21,7 @@
                                     'loading' => 'lazy', 
                                     'alt' => esc_attr(get_the_title()),
                                     'decoding' => 'async',
-                                    'sizes' => '(max-width: 768px) 100vw, 50vw'
+                                    'sizes' => '(max-width: 991px) 100vw, 66vw'
                                 ]) 
                             ?>
                         </figure>

@@ -30,7 +30,7 @@ a{
 body {
     font-family: 'Estedad', sans-serif;
     background-color: #e8e8e8;
-    font-size: 1rem;
+	font-size: 1rem;
     font-weight: 400;
     line-height: 1.5;
 }
@@ -39,15 +39,8 @@ body {
     overflow-x: hidden;
 }
 
-#sidebar-wrapper {
-    min-height: 100vh;
-    margin-right: -15rem;
-    -webkit-transition: margin .25s ease-out;
-    -moz-transition: margin .25s ease-out;
-    -o-transition: margin .25s ease-out;
-    transition: margin .25s ease-out;
-    width: 240px;
-}
+/* Sidebar / page shell layout (docked on desktop, off-canvas drawer on
+   tablets and phones) lives in css/responsive.css. */
 
 #sidebar-wrapper .sidebar-heading {
     padding: 0.875rem 1.25rem;
@@ -55,35 +48,7 @@ body {
 }
 
 #sidebar-wrapper .list-group {
-    width: 15rem;
-}
-
-#page-content-wrapper {
-    min-width: 100vw;
-}
-
-#wrapper.toggled #sidebar-wrapper {
-    margin-right: 0;
-    min-width: 240px;
-}
-
-@media (min-width: 768px) {
-    #sidebar-wrapper {
-        margin-right: 0;
-    }
-
-    #page-content-wrapper {
-        min-width: 0;
-        width: 100%;
-    }
-
-    #wrapper.toggled #sidebar-wrapper {
-        margin-right: -15rem;
-    }
-}
-
-a#menu-toggle {
-    margin-right: 15px;
+    width: 100%;
 }
 
 figure.avatar img {
@@ -96,6 +61,9 @@ figure.avatar img {
 
 figure.imgLogo img {
     width: 200px;
+    max-width: 100%;
+    height: auto;
+    margin-inline: auto;
 }
 
 /* Content */
@@ -371,4 +339,13 @@ ins {
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+}
+
+.title.js-title {
+  display: block ruby;
+}
+
+.likeSingle a {
+  font-size: x-large;
+  margin-top: -15px;
 }

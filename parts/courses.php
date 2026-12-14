@@ -1,5 +1,5 @@
 <!-- Section Courses -->
-<div class="float-left">
+<div class="float-left" style="margin-top: -10px;">
     <a href="<?php echo get_post_type_archive_link( 'course' ); ?>" class="btn btn-primary btn-sm rounded-5">
         <i class="fa-duotone fa-link"></i>
         مشاهده همه
@@ -23,7 +23,7 @@
             $teacter = get_user_by( 'ID', $teacher_id );
             $student_count = rayium_get_student_count($post->ID);
     ?>
-    <div class="col-3">
+    <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-3 mb-4">
         <div class="card rounded-3">
             <div class="card-body">
                 <figure>
@@ -38,7 +38,7 @@
                             'loading' => 'lazy', 
                             'alt' => esc_attr(get_the_title()),
                             'decoding' => 'async',
-                            'sizes' => '(max-width: 768px) 100vw, 50vw'
+                            'sizes' => '(max-width: 575px) 100vw, (max-width: 1199px) 50vw, 25vw'
                         ]) 
                     ?>
                 </figure>

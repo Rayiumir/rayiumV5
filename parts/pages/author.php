@@ -3,7 +3,7 @@
     <h3 class="font-bold mb-3">اطلاعات نویسنده</h3>
     <div class="row">
 
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <div class="card rounded-4 mb-2">
                 <div class="card-body"> 
                     <div class="text-center">

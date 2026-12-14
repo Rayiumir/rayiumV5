@@ -2,7 +2,7 @@
 <section class="mt-5">
     <h3 class="font-bold mb-3">وبلاگ</h3>
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <?php
                 if(have_posts()){
                     while(have_posts()){
@@ -17,10 +17,10 @@
                                 'loading' => 'lazy', 
                                 'alt' => esc_attr(get_the_title()),
                                 'decoding' => 'async',
-                                'sizes' => '(max-width: 768px) 100vw, 50vw'
+                                'sizes' => '(max-width: 991px) 100vw, 66vw'
                             ]) 
                         ?>
-                        <h2 class="font-bold mt-3 mb-3"><?php the_title();?></h2>
+                        <h3 class="font-bold mt-3 mb-3"><?php the_title();?></h3>
                         <p class="text-muted">
                             <?php echo get_the_excerpt(); ?>
                         </p>

@@ -43,7 +43,7 @@ $playlistQ = new WP_Query([
 ?>
 <section class="my-4">
     <div class="row">
-        <div class="col-md-9">
+        <div class="col-lg-8 col-xl-9">
             <article class="card rounded-4 border-0">
 
                 <div class="card-body">
@@ -76,10 +76,10 @@ $playlistQ = new WP_Query([
                         <i class="fa-duotone fa-comment"></i> <?php echo comments_number(); ?>
                         <div class="float-left">
                             <span class="ms-3">
-                                <a target="_blank" href="tg://msg_url?url=<?php the_permalink(); ?>&text=<?php the_title(); ?>" title="تلگرام" class="text-decoration-none ms-2"><i class="fa-brands fa-telegram "></i></a>
-                                <a target="_blank" href="https://x.com/intent/tweet?text=<?php the_title(); ?>&url=<?php the_permalink(); ?>" title="ایکس (توییتر سابق)" class="text-decoration-none ms-2"><i class="fa-brands fa-square-x-twitter"></i></a>
-                                <a target="_blank" href="whatsapp://send?text=<?php the_permalink(); ?>" title="واتس آپ" class="text-decoration-none ms-2"><i class="fa-brands fa-whatsapp "></i></a>
-                                <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php the_permalink(); ?>" title="لینکدین" class="text-decoration-none ms-2"><i class="fa-brands fa-linkedin "></i></a>
+                                <a target="_blank" href="tg://msg_url?url=<?php the_permalink(); ?>&text=<?php the_title(); ?>" title="تلگرام" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-telegram "></i></a>
+                                <a target="_blank" href="https://x.com/intent/tweet?text=<?php the_title(); ?>&url=<?php the_permalink(); ?>" title="ایکس (توییتر سابق)" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-square-x-twitter"></i></a>
+                                <a target="_blank" href="whatsapp://send?text=<?php the_permalink(); ?>" title="واتس آپ" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-whatsapp "></i></a>
+                                <a target="_blank" href="https://www.linkedin.com/sharing/share-offsite/?url=<?php the_permalink(); ?>" title="لینکدین" class="share-link text-decoration-none ms-2"><i class="fa-brands fa-linkedin "></i></a>
 
                                 <?php $short_link = wp_get_shortlink(); ?>
                                 <button type="button"
@@ -207,7 +207,7 @@ $playlistQ = new WP_Query([
             </section>
             <?php } ?>
         </div>
-        <div class="col-md-3">
+        <div class="col-lg-4 col-xl-3">
             <?php if ( ot_get_option('c10') != "off" ) {  ?>
             <div class="card border-0 rounded-4 border-0 mb-3">
                 <div class="card-body">
@@ -238,6 +238,9 @@ $playlistQ = new WP_Query([
                         </span>
                         <div class="d-grid gap-2 mt-4">
                             <a href="<?php echo esc_attr( $register_in_course_url ); ?>" class="btn btn-primary rounded-5" type="button"><i class="fa-duotone fa-plus"></i> خرید آنلاین دوره </a>
+							<p class="mt-3">
+								برای خرید دوره عضو سایت شوید.
+							</p>
                         </div>
                     <?php else : ?>
                         <div class="alert alert-success rounded-5 border-0 text-center" role="alert">
@@ -254,10 +257,10 @@ $playlistQ = new WP_Query([
                         <ul class="lists">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">وضعیت دوره</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <?php
                                             $text5 = get_post_meta($post->ID, 'text5', true);
                                             if(!empty($text5)) { 
@@ -273,10 +276,10 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">مدت زمان دوره</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="text-muted"><?php echo rayium_second_to_time($duration_total) ?></span>
                                     </div>
                                 </div>
@@ -284,10 +287,10 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">آخرین بروزرسانی</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="text-muted"><?php if(get_the_modified_date() != get_the_date()){the_modified_date('d M y'); } ?></span>
                                     </div>
                                 </div>
@@ -295,10 +298,10 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">روش پشتیبانی</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="text-muted"><?php echo $text4; ?></span>
                                     </div>
                                 </div>
@@ -306,10 +309,10 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">پیش نیاز دوره</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="text-muted"><?php echo $text2; ?></span>
                                     </div>
                                 </div>
@@ -317,10 +320,10 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="font-bold">نوع دوره</span>
                                     </div>
-                                    <div class="col-md-6">
+                                    <div class="col-6">
                                         <span class="text-muted"><?php echo $text3; ?></span>
                                     </div>
                                 </div>
@@ -328,14 +331,14 @@ $playlistQ = new WP_Query([
                             <hr class="mt-2 mb-2">
                             <li>
                                 <div class="row">
-                                    <div class="col-md-9">
+                                    <div class="col-9">
                                         <span class="font-bold">درصد تکمیل دوره</span>
                                     </div>
-                                    <div class="col-md-3">
+                                    <div class="col-3">
                                         <span class="text-muted"><?php echo $text6; ?>%</span>
                                     </div>
                                 </div>
-                                <div class="col-md-12">
+                                <div class="col-12">
                                     <div class="progress mt-3" role="progressbar"
                                         aria-label="Default striped example" aria-valuenow="<?php echo $text6; ?>"
                                         aria-valuemin="0" aria-valuemax="100">

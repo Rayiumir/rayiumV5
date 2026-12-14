@@ -2,7 +2,7 @@
 <section class="mt-5">
     <h1 class="fs-2 font-bold mb-3">برگه ها</h1>
     <div class="row">
-        <div class="col-md-8">
+        <div class="col-lg-8">
             <?php
                 if(have_posts()){
                     while(have_posts()){

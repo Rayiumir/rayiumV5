@@ -2,7 +2,7 @@
 
 defined('ABSPATH') || exit;
 
-define("RAYIUM_VERSION", "5.0.0");
+define("RAYIUM_VERSION", "5.1.0");
 define("RAYIUM_ASSETS_VERSION", defined('WP_DEBUG') && WP_DEBUG ? time() : RAYIUM_VERSION);
 
 add_action('wp_head', 'Rayium_styles', 1);
@@ -16,10 +16,12 @@ function Rayium_styles(){
         '2.0.0'
     );
 
+    
     wp_enqueue_style(
-        'bootstrap-grid', 
-        RAYIUM_URI . '/css/bootstrap-grid.min.css',
-        '5.3.0'
+        'rayium-grid',
+        RAYIUM_URI . '/css/grid.css',
+        ['tani'],
+        RAYIUM_ASSETS_VERSION
     );
 
     wp_enqueue_style(
@@ -52,11 +54,26 @@ function Rayium_styles(){
         RAYIUM_ASSETS_VERSION
     );
 
+    
+    wp_enqueue_style(
+        'responsive',
+        RAYIUM_URI . '/css/responsive.css',
+        ['style', 'darkmode'],
+        RAYIUM_ASSETS_VERSION
+    );
+
 
 };
 function Rayium_scripts(){
 
     $deps = ['jquery'];
+
+    wp_enqueue_script(
+        'responsive',
+        RAYIUM_URI . '/js/responsive.js',
+        [],
+        RAYIUM_ASSETS_VERSION
+    );
 
     wp_enqueue_script(
         'main', 

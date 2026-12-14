@@ -10,7 +10,7 @@
                 while(have_posts()){
                 the_post();
         ?>
-        <div class="col-md-3 mb-4">
+        <div class="col-12 col-sm-6 col-md-4 col-lg-4 col-xl-3 mb-4">
             <article class="card p-3 rounded-4">
                 <figure>
                     <?php 
@@ -19,7 +19,7 @@
                             'loading' => 'lazy', 
                             'alt' => esc_attr(get_the_title()),
                             'decoding' => 'async',
-                            'sizes' => '(max-width: 768px) 100vw, 50vw'
+                            'sizes' => '(max-width: 575px) 100vw, (max-width: 1199px) 50vw, 25vw'
                         ]) 
                     ?>
                 </figure>

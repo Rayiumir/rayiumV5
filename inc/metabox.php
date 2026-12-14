@@ -111,7 +111,14 @@ function rayium_save_course_data( $post_id ){
             foreach ($_POST['rayium_playlist']['ids'] as $row_index => $item_id){
 
                 $url = sanitize_url($_POST['rayium_playlist']['urls'][$row_index]);
-                $sizeVideo = rayium_remote_file_size($url);
+                $is_youtube = rayium_is_youtube_url($url);
+                
+                if ($is_youtube) {
+                    $sizeVideo = 0;
+                } else {
+                    $sizeVideo = rayium_remote_file_size($url);
+                }
+                
                 $video_duration = absint( $_POST['rayium_playlist']['durations'][$row_index] );
                 $video_height = absint( $_POST['rayium_playlist']['heights'][$row_index] );
                 $video_width = absint( $_POST['rayium_playlist']['widths'][$row_index] );
@@ -120,6 +127,8 @@ function rayium_save_course_data( $post_id ){
                 $file_info = pathinfo($url);
                 if(isset($file_info['extension']) && $file_info['extension'] == 'mp4'){
                     $mime_type = 'video/mp4';
+                } elseif ($is_youtube) {
+                    $mime_type = 'video/youtube';
                 }
 
                 $playlist_items [] = [

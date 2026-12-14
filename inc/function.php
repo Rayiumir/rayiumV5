@@ -44,6 +44,13 @@ function rayium_get_extension($url){
     return isset($info['extension']) ? $info['extension'] : '';
 }
 
+function rayium_is_youtube_url($url) {
+    if (empty($url)) {
+        return false;
+    }
+    $host = parse_url($url, PHP_URL_HOST);
+    return $host && (strpos($host, 'youtube.com') !== false || strpos($host, 'youtu.be') !== false);
+}
 
 
 function rayium_get_total_students() {

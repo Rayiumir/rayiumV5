@@ -1,6 +1,5 @@
-<!-- Single Blog Section -->
-<?php 
-defined('ABSPATH') || exit; 
+<?php
+defined('ABSPATH') || exit;
 
 $price = get_post_meta( $post->ID, 'rayium_price', true );
 $sale_price = get_post_meta( $post->ID, 'rayium_sale_price', true );
@@ -41,6 +40,7 @@ $playlistQ = new WP_Query([
 ]);
 
 ?>
+<!-- Single Blog Section -->
 <section class="my-4">
     <div class="row">
         <div class="col-lg-8 col-xl-9">
@@ -104,7 +104,7 @@ $playlistQ = new WP_Query([
             </section>
             <?php } ?>
 
-            <section class="card rounded-3 border-0 mb-3">
+           <section class="card rounded-3 border-0 mb-3">
                 <div class="card-body">
                     <h1 class="fs-3 font-bold"><i class="fa-duotone fa-solid fa-list"></i> جلسات دوره</h1>
                     <?php
@@ -118,7 +118,8 @@ $playlistQ = new WP_Query([
                             $lock = ! $is_student && $post->post_status == 'premium';
                             $url = '';
                             $is_premium = $post->post_status == 'premium';
-                            $is_playbale = $post->post_mime_type == 'video/mp4';
+                            $is_youtube = $post->post_mime_type == 'video/youtube';
+                            $is_playbale = $post->post_mime_type == 'video/mp4' || $is_youtube;
                             
 
                             if(! $is_premium || $is_student){
@@ -165,7 +166,7 @@ $playlistQ = new WP_Query([
                                             </div>
                                             <div class="col-md-2 p-1">
                                                 <span class="badge text-white bg-secondary rounded-4 p-2 float-end">
-                                                    <?php if($is_playbale) : ?>
+                                                    <?php if($is_playbale && !$is_youtube) : ?>
                                                     <i class="fa-duotone fa-clock"></i>
                                                     <?php echo rayium_second_to_time($duration) ?>
                                                     <?php elseif($size) :?>
@@ -183,7 +184,11 @@ $playlistQ = new WP_Query([
                             <div class="col-md-2">
                                 <div class="d-grid gap-2">
                                     <?php if ( $url ) : ?>
-                                        <a href="<?php echo $url; ?>" class="btn btn-primary btn-block mt-1 mb-2 rounded-5"><i class="fa-duotone fa-download"></i> دانلود</a>
+                                        <?php if($is_youtube) : ?>
+                                            <a href="<?php echo $url; ?>" class="btn btn-danger btn-block mt-1 mb-2 rounded-5" target="_blank"><i class="fa-brands fa-youtube"></i> مشاهده </a>
+                                        <?php else : ?>
+                                            <a href="<?php echo $url; ?>" class="btn btn-primary btn-block mt-1 mb-2 rounded-5"><i class="fa-duotone fa-download"></i> دانلود</a>
+                                        <?php endif; ?>
                                     <?php else : ?>
                                         <button class="btn btn-secondary btn-block mt-1 mb-2 rounded-5" disabled><i class="fa-duotone fa-ban"></i> خرید دوره</button>
                                     <?php endif; ?>
